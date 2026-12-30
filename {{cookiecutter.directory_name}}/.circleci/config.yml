@@ -40,6 +40,7 @@ jobs:
             git config --global url."https://github.com/".insteadOf git://github.com/
             echo 'export TERM=xterm' >> $BASH_ENV
             
+            chmod +x gradlew
             sh gradlew
             ./gradlew -v
             ./gradlew setup

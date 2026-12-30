@@ -1,9 +1,6 @@
 # {{cookiecutter.name}}
 
-### Installation 
-[![CircleCI](https://circleci.com/gh/egis/{{cookiecutter.name}}.svg?style=svg&circle-token=d88417ff93c9732d08a7ac9a1b6964d1259e516a)](https://circleci.com/gh/egis/{{cookiecutter.name}})
-
-[![DEV](https://img.shields.io/badge/Environment-DEV-green.svg)](https:///{{cookiecutter.name}}-dev.papertrail.co.za)
+### Installation
 
 ## Switching to PT 8.8.9-based build env after updating via cookiecutter
 If you use Node version lower than 10.13 run this to update NPM dependencies:
@@ -36,7 +33,7 @@ pt deploy build/distributions/*-upgrade.zip
 ```
 
 ### Dev mode
-The most convenient dev env for plugins is via [Browsersync](https://github.com/egis/build-tools/#browsersync). 
+The most convenient dev env for plugins is via Browsersync. 
 To set this up,
 * in one terminal window run `cd {{cookiecutter.name}} && yarn dev`
 * in another terminal window run `cd build-tools && yarn browsersync -- --plugin={{cookiecutter.name}}`

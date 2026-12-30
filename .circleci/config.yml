@@ -3,6 +3,9 @@ jobs:
   build:
     docker:
       - image: egis/docker-build-slave
+        auth:
+          username: $DOCKER_USER
+          password: $DOCKER_READ_ONLY_TOKEN
     working_directory: ~/ProjectBootstrap
     steps:
       - checkout

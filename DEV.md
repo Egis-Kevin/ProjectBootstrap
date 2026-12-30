@@ -1,17 +1,16 @@
 A Bootstrap project for creating application/configuration/customizations for PaperTrail
 
-See [gradle-build](https://github.com/egis/gradle-build) and  
-[build-tools](https://github.com/egis/build-tools)
+See gradle-build and build-tools
 
 ## Quick Start
 
 ```
 
-brew install cookiecutter
+python3 -m pip install --user cookiecutter
 
 #clone your git repo eg. (git clone git@github.com:Me/MyProject.git)
 cd MyProject
-cookiecutter --no-input -f gh:egis/ProjectBootstrap name=MyProject directory_name=.
+python3 -m cookiecutter --no-input -f git@github.com:egis/ProjectBootstrap.git name=MyProject directory_name=.
 
 yarn
 gradle setup
@@ -26,21 +25,22 @@ git push origin master
 You can update an existing project using:
 ```
 cd MyProject
-cookiecutter --no-input -f gh:egis/ProjectBootstrap name=MyProject directory_name=.
+python3 -m cookiecutter --no-input -f git@github.com:egis/ProjectBootstrap.git name=MyProject directory_name=.
 ```
 
 ## Dependencies
 
 * Gradle
 * Java 8 SDK
+* Python 3
 * PaperTrail CLI
 * Node.js
 
 ## Directory Structure
 
-* `upgrade` A [PT-SCRIPTS](http://developer.papertrail.co.za/Reference/Deployment.html#PT-SCRIPTS) folder - Only included in the `-upgrade` bundle
-* `install` A [PT-SCRIPTS](http://developer.papertrail.co.za/Reference/Deployment.html#PT-SCRIPTS) folder - Only included in the `-install` bundle
-* `resources` Import / updates documents using a node structure - See [System Nodes](http://support.papertrail.co.za/Reference/System-Nodes/)
+* `upgrade` A PT-SCRIPTS folder - Only included in the `-upgrade` bundle
+* `install` A PT-SCRIPTS folder - Only included in the `-install` bundle
+* `resources` Import / updates documents using a node structure - See System Nodes
 e.g.
 ```
 System/
@@ -49,8 +49,8 @@ System/
 	images/
 	templates/
 ```
-* `src` [Javascript](http://developer.papertrail.co.za/front-end/Plugins.html) or [Groovy](http://developer.papertrail.co.za/back-end/Scripting.html) based source files
-* `test` Groovy based source files see [Java Remote API](http://developer.papertrail.co.za/Remote/java-text.html)
+* `src` Javascript or Groovy based source files
+* `test` Groovy based source files see Java Remote API
 * `libs` JAR dependencies required by Groovy `src` classes
 * `test-libs` JAR dependencies required Groovy `test` classes
 * `package.json`
@@ -75,7 +75,7 @@ Compile javascript and deploy them to `$WORK_DIR` for hot reload
 * `gradle test`
 
 ### Quickstart
-1. Configure environment for [development](http://developer.papertrail.co.za/Reference/Dev-Environment.html)
+1. Configure environment for development
 1. Shut down the PT process
 1. MacOSX: ```mkdir /opt && sudo chown -R `whoami` /opt```
 1. `pt upgrade`
