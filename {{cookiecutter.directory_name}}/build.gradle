@@ -1,37 +1,27 @@
-buildscript {
-    repositories {
-        jcenter()
-        maven {
-            url "https://plugins.gradle.org/m2/"
-        }
-    }
-    dependencies {
-
-        classpath "com.egis:gradle-build:4.0.65"
-        classpath 'org.ajoberstar:grgit:1.1.0'
-        classpath "jp.classmethod.aws:gradle-aws-plugin:0.+"
-    }
+plugins {
+    id 'java'
+    id 'groovy'
+    id 'idea'
+    id 'com.egis.gradle' version '4.0.94' apply false
 }
 
 ext {
     pkg = '{{cookiecutter.name}}'
     libBucket = 'papertrail'
-    libPrefix = "libs/"
+    libPrefix = 'libs/'
 }
 
-apply plugin: 'java'
-apply plugin: 'groovy'
-apply plugin: 'idea'
-apply plugin: "com.egis.gradle"
+apply plugin: 'com.egis.gradle'
+
+repositories {
+    mavenCentral()
+}
 
 dependencies {
-    repositories {
-        jcenter()
-    }
-    //testCompile 'org.testng:testng:6.9.10'
+    testImplementation 'org.testng:testng:6.9.10'
 }
 
-test() {
+tasks.named('test') {
     useTestNG {
         excludeGroups 'broken'
     }
