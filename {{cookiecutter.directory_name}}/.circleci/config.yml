@@ -4,6 +4,9 @@ defaults: &defaults
   working_directory: ~/plugin
   docker:
     - image: egis/docker-build-slave
+      auth:
+        username: $DOCKER_USER
+        password: $DOCKER_READ_ONLY_TOKEN
   environment:
     NODE_VERSION: 22.23.4
 jobs:
